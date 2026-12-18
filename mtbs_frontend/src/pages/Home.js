@@ -20,6 +20,7 @@ import axios from '../api/axios';
 import { asList } from '../utils/list';
 import MovieRating from '../components/reviews/MovieRating';
 import WatchlistButton from '../components/WatchlistButton';
+import CinemaHero3D from '../components/CinemaHero3D';
 
 // Utility to convert YouTube or video links to safe embed URLs
 const toEmbedUrl = (url) => {
@@ -183,10 +184,24 @@ const Home = () => {
   return (
     <div className="bg-slate-950 text-slate-100 overflow-x-clip flex flex-col relative selection:bg-rose-500 selection:text-white min-h-screen">
 
+      {/* 🎬 0. SCROLL-DRIVEN 3D CINEMA HERO FILM (45s, pinned) */}
+      <CinemaHero3D />
+
       {/* Ambient Atmospheric Light Bleeds */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-to-b from-rose-600/25 via-amber-500/10 to-transparent blur-3xl pointer-events-none rounded-full" />
       <div className="absolute top-[650px] -left-[200px] w-[550px] h-[550px] bg-indigo-600/15 blur-3xl pointer-events-none rounded-full" />
       <div className="absolute top-[1200px] -right-[200px] w-[550px] h-[550px] bg-rose-600/15 blur-3xl pointer-events-none rounded-full" />
+
+      {/* Handoff strip: the 3D film hands over to the booking content */}
+      <div className="relative z-10 pt-14 pb-2 px-4 text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center space-x-2 text-amber-400 text-[11px] font-extrabold uppercase tracking-[0.28em] mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_12px_2px_rgba(225,29,72,0.8)]" />
+          <span>The auditorium is open</span>
+        </div>
+        <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight font-display">
+          Pick a showtime. Choose your seat. Walk in with the pass.
+        </h2>
+      </div>
 
       {/* 🎬 1. CINEMATIC HERO SPOTLIGHT SECTION */}
       <section
